@@ -92,10 +92,16 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 benchmarkforge run-all --repo /tmp/click-baseline --workspace . --provider anthropic
 ```
 
-### 4. Launch the Interactive Web Dashboard
+### 4. Launch the Interactive Web Dashboard (Local or Vercel)
 ```bash
+# Local interactive dashboard:
 benchmarkforge dashboard --workspace . --port 8765 --open-browser
+
+# Deploy static Web Console + report API to Vercel (live domain):
+vercel login
+vercel --prod
 ```
+Static Vercel bundle lives in `public/` (`public/index.html` + `public/api/report.json`) configured via `vercel.json`.
 
 ### 5. Run Official Harbor v0.25.x Docker Matrix (Requires Docker Running)
 ```bash

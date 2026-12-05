@@ -796,7 +796,8 @@ PASS click-json-completion-adapter (nop=0.0 -&gt; 1.0)</pre>
       <span class="title-pill">pallets/click @ 8.5.1</span>
     </div>
     <p class="slide-lead">
-      <b>Stack:</b> Python 3.12, Harbor <code>v0.25.0</code>, Pytest <code>9.2.0</code>, Python <code>ast</code>, Pydantic v2, Click, Rich, Docker, Git Worktrees, plus optional Anthropic / OpenAI / Gemini APIs.
+      <b>Stack:</b> Python 3.12, Harbor <code>v0.25.0</code>, Pytest <code>9.2.0</code>, Python <code>ast</code>, Pydantic v2, Click, Rich, Docker, Vercel Web UI, plus optional Anthropic / OpenAI / Gemini APIs.
+      <br/><span style="font-size:9pt; color:#64748b;"><b>Compulsory Track 1 Repo Selection:</b> Chosen <code>pallets/click</code> (Python) over <code>colinhacks/zod</code> (TS) &amp; <code>open-source-parsers/jsoncpp</code> (C++) for native AST introspection &amp; fast <code>pytest</code> mutation speed.</span>
     </p>
     <div class="card" style="padding:0.1in 0.12in; flex:1;">
       <table class="clean">
