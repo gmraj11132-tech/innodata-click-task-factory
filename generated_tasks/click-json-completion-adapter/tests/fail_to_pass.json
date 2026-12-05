@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_json_completion_adapter.py::test_json_complete_registered_and_metadata",
+  "tests/test_feature_json_completion_adapter.py::test_json_complete_subcommands_payload",
+  "tests/test_feature_json_completion_adapter.py::test_json_complete_options_and_choice_values",
+  "tests/test_feature_json_completion_adapter.py::test_json_format_completion_preserves_custom_meta",
+  "tests/test_feature_json_completion_adapter.py::test_shell_complete_entrypoint_json_complete_and_source",
+  "tests/test_feature_json_completion_adapter.py::test_json_complete_handles_empty_comp_words"
+]

@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+[task]
+name = "innodata-factory/click-param-mutual-exclusion"
+version = "1.0.0"
+description = "Declarative Parameter Mutual Exclusion & Dependency Rules"
+keywords = ["pallets/click", "feature-development", "click-param-mutual-exclusion", "axis 2"]
+
+[[task.authors]]
+name = "BenchmarkForge AI"
+email = "gmraj11132@gmail.com"
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repo_name = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+language = "python"
+license = "BSD-3-Clause"
+category = "feature-development"
+difficulty = "hard"
+axis = "Axis 2: Parsing Lifecycle & Cross-Parameter Constraints"
+synthesizer_provider = "ast-blueprint"
+new_public_identifiers = ["mutually_exclusive_with", "requires"]
+target_modules = ["src/click/core.py"]
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier", "unpinned-image"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+network_mode = "no-network"
+workdir = "/app"
+os = "linux"

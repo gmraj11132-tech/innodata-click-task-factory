@@ -1,0 +1,22 @@
+{
+  "reward": 1.0,
+  "regression_ok": true,
+  "fail_to_pass_expected_count": 8,
+  "pass_to_pass_expected_count": 2459,
+  "fail_to_pass_counts": {
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0
+  },
+  "pass_to_pass_counts": {
+    "passed": 2351,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 107,
+    "xfailed": 1
+  },
+  "f2p_returncode": 0,
+  "p2p_returncode": 0
+}

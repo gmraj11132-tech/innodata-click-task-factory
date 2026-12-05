@@ -1,0 +1,122 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7b667a7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1395,8 +1395,53 @@ class Command:
+ 
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
++        if not ctx.resilient_parsing:
++            self._validate_parameter_constraints(ctx)
+         return args
+ 
++    def _validate_parameter_constraints(self, ctx: Context) -> None:
++        params = self.get_params(ctx)
++        params_by_name = {p.name: p for p in params if p.name}
++        active_names = {
++            name
++            for name in params_by_name
++            if (src := ctx.get_parameter_source(name)) is not None
++            and src != ParameterSource.DEFAULT
++        }
++
++        for param in params:
++            for dep_list in (param.mutually_exclusive_with, param.requires):
++                for target in dep_list:
++                    if target not in params_by_name:
++                        raise ValueError(
++                            f"Unknown parameter {target!r} referenced in constraint on {param.name!r}."
++                        )
++
++            if param.name not in active_names:
++                continue
++
++            conflicts = sorted(
++                {other for other in param.mutually_exclusive_with if other in active_names}
++            )
++            if conflicts:
++                hints = ", ".join(params_by_name[c].get_error_hint(ctx) for c in conflicts)
++                raise UsageError(
++                    _(
++                        "Illegal usage: {param} cannot be used together with {others}."
++                    ).format(param=param.get_error_hint(ctx), others=hints),
++                    ctx=ctx,
++                )
++
++            missing = sorted({req for req in param.requires if req not in active_names})
++            if missing:
++                hints = ", ".join(params_by_name[m].get_error_hint(ctx) for m in missing)
++                raise UsageError(
++                    _("Illegal usage: {param} requires {missing}.").format(
++                        param=param.get_error_hint(ctx), missing=hints
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2324,6 +2369,8 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    mutually_exclusive_with: tuple[str, ...]
++    requires: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2399,8 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        mutually_exclusive_with: cabc.Sequence[str] | None = None,
++        requires: cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2391,6 +2440,24 @@ class Parameter(ABC):
+             help = f"{help} {label}" if help else label
+ 
+         self.help = help
++        self.mutually_exclusive_with = tuple(
++            dict.fromkeys(mutually_exclusive_with or ())
++        )
++        self.requires = tuple(dict.fromkeys(requires or ()))
++
++        if self.name in self.mutually_exclusive_with:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot be mutually exclusive with itself."
++            )
++        if self.name in self.requires:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot require itself."
++            )
++        overlap = set(self.mutually_exclusive_with) & set(self.requires)
++        if overlap:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot both require and exclude {sorted(overlap)!r}."
++            )
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+@@ -2426,7 +2493,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict: dict[str, t.Any] = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2439,6 +2506,11 @@ class Parameter(ABC):
+             "envvar": self.envvar,
+             "help": self.help,
+         }
++        if self.mutually_exclusive_with:
++            info_dict["mutually_exclusive_with"] = list(self.mutually_exclusive_with)
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++        return info_dict
+ 
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"

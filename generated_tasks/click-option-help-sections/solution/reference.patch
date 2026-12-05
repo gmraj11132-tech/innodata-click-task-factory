@@ -1,0 +1,88 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9798779 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1295,15 +1295,29 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        default_opts: list[tuple[str, str]] = []
++        sectioned_opts: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
++            if isinstance(param, Argument):
++                continue
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++            if rv is None:
++                continue
++            section = getattr(param, "help_section", None)
++            if section:
++                sectioned_opts.setdefault(section, []).append(rv)
++            else:
++                default_opts.append(rv)
+ 
+-        if opts:
++        if default_opts:
+             with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++                formatter.write_dl(default_opts)
++
++        for section_name, sec_opts in sectioned_opts.items():
++            if sec_opts:
++                with formatter.section(section_name):
++                    formatter.write_dl(sec_opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+@@ -2324,6 +2338,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    help_section: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2367,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        help_section: str | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2391,6 +2407,13 @@ class Parameter(ABC):
+             help = f"{help} {label}" if help else label
+ 
+         self.help = help
++        if help_section is not None:
++            stripped_section = help_section.strip()
++            if not stripped_section:
++                raise ValueError("'help_section' cannot be empty or whitespace-only.")
++            self.help_section = stripped_section
++        else:
++            self.help_section = None
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+@@ -2426,7 +2449,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict: dict[str, t.Any] = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2439,6 +2462,9 @@ class Parameter(ABC):
+             "envvar": self.envvar,
+             "help": self.help,
+         }
++        if self.help_section is not None:
++            info_dict["help_section"] = self.help_section
++        return info_dict
+ 
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"

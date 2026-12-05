@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_range_step_validation.py::test_int_range_step_validation_with_min_origin",
+  "tests/test_feature_range_step_validation.py::test_int_range_step_with_custom_origin_and_unbounded",
+  "tests/test_feature_range_step_validation.py::test_float_range_step_handles_ieee754_precision",
+  "tests/test_feature_range_step_validation.py::test_step_clamping_snaps_to_valid_stepped_bound",
+  "tests/test_feature_range_step_validation.py::test_invalid_step_or_origin_raises_value_error",
+  "tests/test_feature_range_step_validation.py::test_describe_range_and_to_info_dict_and_cli_integration"
+]

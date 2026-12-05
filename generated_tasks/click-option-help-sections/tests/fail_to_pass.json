@@ -1,0 +1,9 @@
+[
+  "tests/test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section",
+  "tests/test_feature_option_help_sections.py::test_help_section_only_custom_sections_omits_empty_options",
+  "tests/test_feature_option_help_sections.py::test_help_section_strips_whitespace_and_rejects_blank",
+  "tests/test_feature_option_help_sections.py::test_help_section_hidden_options_do_not_emit_empty_section",
+  "tests/test_feature_option_help_sections.py::test_help_section_to_info_dict_backward_compat_and_present",
+  "tests/test_feature_option_help_sections.py::test_help_section_on_group_renders_before_commands",
+  "tests/test_feature_option_help_sections.py::test_help_section_interleaved_declaration_order_preserved"
+]

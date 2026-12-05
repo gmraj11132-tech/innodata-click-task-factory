@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": "click-option-help-sections",
+    "task_dir": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\innodata-click-task-factory\\generated_tasks\\click-option-help-sections",
+    "harbor_version": "0.25.0",
+    "is_valid_dir": true,
+    "config_valid": true,
+    "lint_findings": [],
+    "anti_leakage": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  {
+    "task_id": "click-param-mutual-exclusion",
+    "task_dir": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\innodata-click-task-factory\\generated_tasks\\click-param-mutual-exclusion",
+    "harbor_version": "0.25.0",
+    "is_valid_dir": true,
+    "config_valid": true,
+    "lint_findings": [],
+    "anti_leakage": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  {
+    "task_id": "click-group-command-aliases",
+    "task_dir": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\innodata-click-task-factory\\generated_tasks\\click-group-command-aliases",
+    "harbor_version": "0.25.0",
+    "is_valid_dir": true,
+    "config_valid": true,
+    "lint_findings": [],
+    "anti_leakage": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  {
+    "task_id": "click-range-step-validation",
+    "task_dir": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\innodata-click-task-factory\\generated_tasks\\click-range-step-validation",
+    "harbor_version": "0.25.0",
+    "is_valid_dir": true,
+    "config_valid": true,
+    "lint_findings": [],
+    "anti_leakage": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  {
+    "task_id": "click-json-completion-adapter",
+    "task_dir": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\innodata-click-task-factory\\generated_tasks\\click-json-completion-adapter",
+    "harbor_version": "0.25.0",
+    "is_valid_dir": true,
+    "config_valid": true,
+    "lint_findings": [],
+    "anti_leakage": {
+      "passed": true,
+      "violations": []
+    }
+  }
+]

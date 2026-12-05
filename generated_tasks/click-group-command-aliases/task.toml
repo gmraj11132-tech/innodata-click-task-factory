@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+[task]
+name = "innodata-factory/click-group-command-aliases"
+version = "1.0.0"
+description = "First-Class Subcommand Aliases & Collision Checks on Group"
+keywords = ["pallets/click", "feature-development", "click-group-command-aliases", "axis 3"]
+
+[[task.authors]]
+name = "BenchmarkForge AI"
+email = "gmraj11132@gmail.com"
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repo_name = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+language = "python"
+license = "BSD-3-Clause"
+category = "feature-development"
+difficulty = "medium"
+axis = "Axis 3: Group Dispatch & Command Alias Resolution"
+synthesizer_provider = "ast-blueprint"
+new_public_identifiers = ["aliases"]
+target_modules = ["src/click/core.py"]
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier", "unpinned-image"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+network_mode = "no-network"
+workdir = "/app"
+os = "linux"

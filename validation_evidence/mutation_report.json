@@ -1,0 +1,646 @@
+[
+  {
+    "task_id": "click-option-help-sections",
+    "total_mutants": 12,
+    "killed": 12,
+    "survived": 0,
+    "errors": 0,
+    "mutation_score_pct": 100.0,
+    "mutants": [
+      {
+        "mutant_id": "click-option-help-sections-M01",
+        "rel_path": "src/click/core.py",
+        "lineno": 1302,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1302",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.096,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M02",
+        "rel_path": "src/click/core.py",
+        "lineno": 1305,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1305",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.018,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M03",
+        "rel_path": "src/click/core.py",
+        "lineno": 1308,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1308",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.584,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M04",
+        "rel_path": "src/click/core.py",
+        "lineno": 1313,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1313",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.518,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M05",
+        "rel_path": "src/click/core.py",
+        "lineno": 1318,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1318",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.522,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M06",
+        "rel_path": "src/click/core.py",
+        "lineno": 2410,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 2410",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.994,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M07",
+        "rel_path": "src/click/core.py",
+        "lineno": 2412,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 2412",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.494,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M08",
+        "rel_path": "src/click/core.py",
+        "lineno": 2465,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 2465",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.608,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_to_info_dict_backward_compat_and_present"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M09",
+        "rel_path": "src/click/core.py",
+        "lineno": 2467,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 2467",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.591,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_to_info_dict_backward_compat_and_present"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M10",
+        "rel_path": "src/click/core.py",
+        "lineno": 1305,
+        "operator": "CompareInvert",
+        "description": "Invert Is -> IsNot on line 1305",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.559,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M11",
+        "rel_path": "src/click/core.py",
+        "lineno": 2410,
+        "operator": "CompareInvert",
+        "description": "Invert IsNot -> Is on line 2410",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.433,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_groups_options_after_default_section"
+      },
+      {
+        "mutant_id": "click-option-help-sections-M12",
+        "rel_path": "src/click/core.py",
+        "lineno": 2465,
+        "operator": "CompareInvert",
+        "description": "Invert IsNot -> Is on line 2465",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.643,
+        "failing_test_sample": "FAILED ..\\test_feature_option_help_sections.py::test_help_section_to_info_dict_backward_compat_and_present"
+      }
+    ]
+  },
+  {
+    "task_id": "click-param-mutual-exclusion",
+    "total_mutants": 12,
+    "killed": 12,
+    "survived": 0,
+    "errors": 0,
+    "mutation_score_pct": 100.0,
+    "mutants": [
+      {
+        "mutant_id": "click-param-mutual-exclusion-M01",
+        "rel_path": "src/click/core.py",
+        "lineno": 1398,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1398",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.611,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M02",
+        "rel_path": "src/click/core.py",
+        "lineno": 1408,
+        "operator": "BoolOpFlip",
+        "description": "Flip And -> Or on line 1408",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.516,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M03",
+        "rel_path": "src/click/core.py",
+        "lineno": 1409,
+        "operator": "CompareInvert",
+        "description": "Invert NotEq -> Eq on line 1409",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.809,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M04",
+        "rel_path": "src/click/core.py",
+        "lineno": 1415,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1415",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.658,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M05",
+        "rel_path": "src/click/core.py",
+        "lineno": 1420,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1420",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.444,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M06",
+        "rel_path": "src/click/core.py",
+        "lineno": 1424,
+        "operator": "CompareInvert",
+        "description": "Invert In -> NotIn on line 1424",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.497,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M07",
+        "rel_path": "src/click/core.py",
+        "lineno": 1426,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1426",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.382,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M08",
+        "rel_path": "src/click/core.py",
+        "lineno": 1435,
+        "operator": "CompareInvert",
+        "description": "Invert NotIn -> In on line 1435",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.611,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_requires_constraint_enforces_companion_param"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M09",
+        "rel_path": "src/click/core.py",
+        "lineno": 1436,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1436",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.699,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M10",
+        "rel_path": "src/click/core.py",
+        "lineno": 2444,
+        "operator": "BoolOpFlip",
+        "description": "Flip Or -> And on line 2444",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.749,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M11",
+        "rel_path": "src/click/core.py",
+        "lineno": 2446,
+        "operator": "BoolOpFlip",
+        "description": "Flip Or -> And on line 2446",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.558,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      },
+      {
+        "mutant_id": "click-param-mutual-exclusion-M12",
+        "rel_path": "src/click/core.py",
+        "lineno": 2448,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 2448",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.53,
+        "failing_test_sample": "FAILED ..\\test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options"
+      }
+    ]
+  },
+  {
+    "task_id": "click-group-command-aliases",
+    "total_mutants": 12,
+    "killed": 12,
+    "survived": 0,
+    "errors": 0,
+    "mutation_score_pct": 100.0,
+    "mutants": [
+      {
+        "mutant_id": "click-group-command-aliases-M01",
+        "rel_path": "src/click/core.py",
+        "lineno": 1082,
+        "operator": "BoolOpFlip",
+        "description": "Flip Or -> And on line 1082",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.008,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M02",
+        "rel_path": "src/click/core.py",
+        "lineno": 1083,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1083",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.539,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M03",
+        "rel_path": "src/click/core.py",
+        "lineno": 1085,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1085",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.355,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M04",
+        "rel_path": "src/click/core.py",
+        "lineno": 1099,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1099",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.52,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_command_aliases_to_info_dict"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M05",
+        "rel_path": "src/click/core.py",
+        "lineno": 1101,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 1101",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.774,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_command_aliases_to_info_dict"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M06",
+        "rel_path": "src/click/core.py",
+        "lineno": 1823,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1823",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.281,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M07",
+        "rel_path": "src/click/core.py",
+        "lineno": 1825,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1825",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.475,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M08",
+        "rel_path": "src/click/core.py",
+        "lineno": 1829,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1829",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.699,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M09",
+        "rel_path": "src/click/core.py",
+        "lineno": 1833,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1833",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.914,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M10",
+        "rel_path": "src/click/core.py",
+        "lineno": 1837,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1837",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.72,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M11",
+        "rel_path": "src/click/core.py",
+        "lineno": 1841,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 1841",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.452,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_help_displays_aliases_and_preserves_plain_commands"
+      },
+      {
+        "mutant_id": "click-group-command-aliases-M12",
+        "rel_path": "src/click/core.py",
+        "lineno": 1856,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 1856",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.285,
+        "failing_test_sample": "FAILED ..\\test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command"
+      }
+    ]
+  },
+  {
+    "task_id": "click-range-step-validation",
+    "total_mutants": 12,
+    "killed": 10,
+    "survived": 2,
+    "errors": 0,
+    "mutation_score_pct": 83.3,
+    "mutants": [
+      {
+        "mutant_id": "click-range-step-validation-M01",
+        "rel_path": "src/click/types.py",
+        "lineno": 654,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 654",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.692,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_invalid_step_or_origin_raises_value_error"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M02",
+        "rel_path": "src/click/types.py",
+        "lineno": 657,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 657",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.521,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_validation_with_min_origin"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M03",
+        "rel_path": "src/click/types.py",
+        "lineno": 659,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 659",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.883,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_validation_with_min_origin"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M04",
+        "rel_path": "src/click/types.py",
+        "lineno": 662,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 662",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.403,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_with_custom_origin_and_unbounded"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M05",
+        "rel_path": "src/click/types.py",
+        "lineno": 674,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 674",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.456,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_validation_with_min_origin"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M06",
+        "rel_path": "src/click/types.py",
+        "lineno": 675,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 675",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.348,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_with_custom_origin_and_unbounded"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M07",
+        "rel_path": "src/click/types.py",
+        "lineno": 676,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 676",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.693,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_describe_range_and_to_info_dict_and_cli_integration"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M08",
+        "rel_path": "src/click/types.py",
+        "lineno": 677,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 677",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.348,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_validation_with_min_origin"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M09",
+        "rel_path": "src/click/types.py",
+        "lineno": 678,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 678",
+        "status": "SURVIVED",
+        "exit_code": 0,
+        "duration_sec": 2.374,
+        "failing_test_sample": null
+      },
+      {
+        "mutant_id": "click-range-step-validation-M10",
+        "rel_path": "src/click/types.py",
+        "lineno": 681,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 681",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.293,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_int_range_step_validation_with_min_origin"
+      },
+      {
+        "mutant_id": "click-range-step-validation-M11",
+        "rel_path": "src/click/types.py",
+        "lineno": 682,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 682",
+        "status": "SURVIVED",
+        "exit_code": 0,
+        "duration_sec": 3.082,
+        "failing_test_sample": null
+      },
+      {
+        "mutant_id": "click-range-step-validation-M12",
+        "rel_path": "src/click/types.py",
+        "lineno": 684,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 684",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.318,
+        "failing_test_sample": "FAILED ..\\test_feature_range_step_validation.py::test_float_range_step_handles_ieee754_precision"
+      }
+    ]
+  },
+  {
+    "task_id": "click-json-completion-adapter",
+    "total_mutants": 6,
+    "killed": 6,
+    "survived": 0,
+    "errors": 0,
+    "mutation_score_pct": 100.0,
+    "mutants": [
+      {
+        "mutant_id": "click-json-completion-adapter-M01",
+        "rel_path": "src/click/shell_completion.py",
+        "lineno": 566,
+        "operator": "CompareInvert",
+        "description": "Invert IsNot -> Is on line 566",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.38,
+        "failing_test_sample": "FAILED ..\\test_feature_json_completion_adapter.py::test_json_complete_options_and_choice_values"
+      },
+      {
+        "mutant_id": "click-json-completion-adapter-M02",
+        "rel_path": "src/click/shell_completion.py",
+        "lineno": 574,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 574",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 3.592,
+        "failing_test_sample": "FAILED ..\\test_feature_json_completion_adapter.py::test_json_complete_subcommands_payload"
+      },
+      {
+        "mutant_id": "click-json-completion-adapter-M03",
+        "rel_path": "src/click/shell_completion.py",
+        "lineno": 582,
+        "operator": "IfCondNegate",
+        "description": "Negate conditional guard on line 582",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.433,
+        "failing_test_sample": "FAILED ..\\test_feature_json_completion_adapter.py::test_json_format_completion_preserves_custom_meta"
+      },
+      {
+        "mutant_id": "click-json-completion-adapter-M04",
+        "rel_path": "src/click/shell_completion.py",
+        "lineno": 584,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 584",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.617,
+        "failing_test_sample": "FAILED ..\\test_feature_json_completion_adapter.py::test_json_complete_subcommands_payload"
+      },
+      {
+        "mutant_id": "click-json-completion-adapter-M05",
+        "rel_path": "src/click/shell_completion.py",
+        "lineno": 589,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 589",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.593,
+        "failing_test_sample": "FAILED ..\\test_feature_json_completion_adapter.py::test_json_format_completion_preserves_custom_meta"
+      },
+      {
+        "mutant_id": "click-json-completion-adapter-M06",
+        "rel_path": "src/click/shell_completion.py",
+        "lineno": 601,
+        "operator": "ReturnNone",
+        "description": "Replace return value with None on line 601",
+        "status": "KILLED",
+        "exit_code": 1,
+        "duration_sec": 2.474,
+        "failing_test_sample": "FAILED ..\\test_feature_json_completion_adapter.py::test_json_complete_subcommands_payload"
+      }
+    ]
+  }
+]

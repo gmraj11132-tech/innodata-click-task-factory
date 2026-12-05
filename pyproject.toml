@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmarkforge"
+version = "0.1.0"
+description = "Automated Harbor v0.25.x Coding Task Factory with AST Cartography, Anti-Leakage Guards, and AST Mutation Testing"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "BenchmarkForge AI (gmraj11132-tech)" }]
+dependencies = [
+    "click>=8.1.0",
+    "pydantic>=2.6.0",
+    "harbor==0.25.*",
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+benchmarkforge = "benchmarkforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

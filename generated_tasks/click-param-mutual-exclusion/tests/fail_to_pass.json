@@ -1,0 +1,10 @@
+[
+  "tests/test_feature_param_mutual_exclusion.py::test_mutual_exclusion_rejects_conflicting_cli_options",
+  "tests/test_feature_param_mutual_exclusion.py::test_mutual_exclusion_ignores_unset_bool_defaults",
+  "tests/test_feature_param_mutual_exclusion.py::test_mutual_exclusion_detects_envvar_conflict_with_cli",
+  "tests/test_feature_param_mutual_exclusion.py::test_mutual_exclusion_detects_default_map_conflict",
+  "tests/test_feature_param_mutual_exclusion.py::test_requires_constraint_enforces_companion_param",
+  "tests/test_feature_param_mutual_exclusion.py::test_self_or_contradictory_or_unknown_constraints_raise_value_error",
+  "tests/test_feature_param_mutual_exclusion.py::test_help_and_resilient_parsing_skip_constraints",
+  "tests/test_feature_param_mutual_exclusion.py::test_constraints_to_info_dict_only_when_non_empty"
+]

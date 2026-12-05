@@ -1,0 +1,78 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..dd03e0b 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -547,9 +547,64 @@ class PowerShellComplete(ShellComplete):
+         return f"{item.type}\n{item.value}\n{help_}"
+ 
+ 
++_SOURCE_JSON = """\
++# Click structured JSON completion invocation helper for %(prog_name)s
++# Run with: COMP_WORDS="%(prog_name)s ..." COMP_CWORD=<idx> %(complete_var)s=json_complete %(prog_name)s
++"""
++
++
++class JSONComplete(ShellComplete):
++    """Structured JSON completion adapter for IDEs, tooling, and AI agents."""
++
++    name: t.ClassVar[str] = "json"
++    source_template: t.ClassVar[str] = _SOURCE_JSON
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        raw_words = os.environ.get("COMP_WORDS", "")
++        cwords = split_arg_string(raw_words)
++        raw_cword = os.environ.get("COMP_CWORD")
++        cword = int(raw_cword) if raw_cword is not None else len(cwords)
++        args = cwords[1:cword] if cwords else []
++
++        try:
++            incomplete = cwords[cword]
++        except IndexError:
++            incomplete = ""
++
++        return args, incomplete
++
++    def _item_to_dict(self, item: CompletionItem[t.Any]) -> dict[str, t.Any]:
++        entry: dict[str, t.Any] = {
++            "value": item.value,
++            "type": item.type,
++            "help": item.help,
++        }
++        if item._info:
++            entry["meta"] = dict(item._info)
++        return entry
++
++    def format_completion(self, item: CompletionItem[t.Any]) -> str:
++        import json
++
++        return json.dumps(self._item_to_dict(item))
++
++    def complete(self) -> str:
++        import json
++
++        args, incomplete = self.get_completion_args()
++        completions = self.get_completions(args, incomplete)
++        payload = {
++            "prog_name": self.prog_name,
++            "incomplete": incomplete,
++            "completions": [self._item_to_dict(item) for item in completions],
++        }
++        return json.dumps(payload)
++
++
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "json": JSONComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }
+@@ -582,6 +637,8 @@ def get_completion_class(shell: t.Literal["bash"]) -> type[BashComplete]: ...
+ @t.overload
+ def get_completion_class(shell: t.Literal["fish"]) -> type[FishComplete]: ...
+ @t.overload
++def get_completion_class(shell: t.Literal["json"]) -> type[JSONComplete]: ...
++@t.overload
+ def get_completion_class(shell: t.Literal["zsh"]) -> type[ZshComplete]: ...
+ @t.overload
+ def get_completion_class(shell: str) -> type[ShellComplete] | None: ...

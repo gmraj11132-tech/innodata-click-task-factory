@@ -1,0 +1,218 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..d3ddb19 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -638,6 +638,8 @@ class _NumberRangeBase(
+     min_open: bool
+     max_open: bool
+     clamp: bool
++    step: _FloatValueT_co | None
++    step_origin: _FloatValueT_co | None
+ 
+     def __init__(
+         self,
+@@ -646,15 +648,105 @@ class _NumberRangeBase(
+         min_open: bool = False,
+         max_open: bool = False,
+         clamp: bool = False,
++        step: _FloatValueT_co | None = None,
++        step_origin: _FloatValueT_co | None = None,
+     ) -> None:
++        if step is not None:
++            import math
++
++            if isinstance(step, bool) or math.isnan(step) or math.isinf(step) or step <= 0:
++                raise ValueError("'step' must be a finite positive number.")
++        if step_origin is not None:
++            import math
++
++            if isinstance(step_origin, bool) or math.isnan(step_origin) or math.isinf(step_origin):
++                raise ValueError("'step_origin' must be a finite number.")
++
+         self.min = min
+         self.max = max
+         self.min_open = min_open
+         self.max_open = max_open
+         self.clamp = clamp
++        self.step = step
++        self.step_origin = step_origin
++
++    def _effective_step_origin(self) -> int | float:
++        if self.step_origin is not None:
++            return self.step_origin
++        if self.min is not None:
++            return self.min
++        return 0
++
++    def _is_step_aligned(self, value: int | float) -> bool:
++        if self.step is None:
++            return True
++        origin = self._effective_step_origin()
++        if (
++            isinstance(value, int)
++            and not isinstance(value, bool)
++            and isinstance(self.step, int)
++            and isinstance(origin, int)
++        ):
++            return (value - origin) % self.step == 0
++        import math
++
++        steps = (value - origin) / self.step
++        return math.isclose(steps, round(steps), rel_tol=1e-9, abs_tol=1e-9)
++
++    def _snap_clamped_step(
++        self,
++        value: _FloatValueT_co,
++        direction: t.Literal[1, -1],
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> _FloatValueT_co:
++        if self.step is None:
++            return value
++
++        import operator
++
++        def _out_of_bounds(val: int | float) -> bool:
++            low = self.min is not None and (operator.le if self.min_open else operator.lt)(
++                val, self.min
++            )
++            high = self.max is not None and (operator.ge if self.max_open else operator.gt)(
++                val, self.max
++            )
++            return low or high
++
++        if not _out_of_bounds(value) and self._is_step_aligned(value):
++            return value
++
++        import math
++
++        origin = self._effective_step_origin()
++        raw_k = (value - origin) / self.step
++        k = math.ceil(raw_k - 1e-12) if direction == 1 else math.floor(raw_k + 1e-12)
++        candidate: t.Any = origin + k * self.step
++        if isinstance(self, IntRange) and isinstance(origin, int) and isinstance(self.step, int):
++            candidate = int(candidate)
++        else:
++            candidate = float(round(candidate, 12))
++
++        if self.min is not None and (operator.le if self.min_open else operator.lt)(candidate, self.min):
++            candidate = origin + (k + 1) * self.step
++        if self.max is not None and (operator.ge if self.max_open else operator.gt)(candidate, self.max):
++            candidate = origin + (k - 1) * self.step
++
++        if _out_of_bounds(candidate) or not self._is_step_aligned(candidate):
++            self.fail(
++                _("{value} has no valid stepped value in {range}.").format(
++                    value=value, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++        if isinstance(self, IntRange):
++            return t.cast(_FloatValueT_co, int(candidate))
++        return t.cast(_FloatValueT_co, float(candidate))
+ 
+     def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+-        return {
++        info: dict[str, t.Any] = {
+             "min": self.min,
+             "max": self.max,
+             "min_open": self.min_open,
+@@ -662,6 +754,10 @@ class _NumberRangeBase(
+             "clamp": self.clamp,
+             **super().to_info_dict(),
+         }
++        if self.step is not None:
++            info["step"] = self.step
++            info["step_origin"] = self._effective_step_origin()
++        return t.cast("NumberRangeInfoDict[_FloatValueT_co]", info)
+ 
+     def convert(
+         self, value: _ValueT_contra, param: Parameter | None, ctx: Context | None
+@@ -680,10 +776,12 @@ class _NumberRangeBase(
+ 
+         if self.clamp:
+             if min is not None and lt_min:
+-                return self._clamp(min, 1, self.min_open)
++                clamped = self._clamp(min, 1, self.min_open)
++                return self._snap_clamped_step(clamped, 1, param, ctx)
+ 
+             if max is not None and gt_max:
+-                return self._clamp(max, -1, self.max_open)
++                clamped = self._clamp(max, -1, self.max_open)
++                return self._snap_clamped_step(clamped, -1, param, ctx)
+ 
+         if lt_min or gt_max:
+             self.fail(
+@@ -694,6 +792,20 @@ class _NumberRangeBase(
+                 ctx,
+             )
+ 
++        if self.step is not None and not self._is_step_aligned(rv):
++            self.fail(
++                _(
++                    "{value} does not match step {step} from origin {origin} in range {range}."
++                ).format(
++                    value=rv,
++                    step=self.step,
++                    origin=self._effective_step_origin(),
++                    range=self._describe_range(),
++                ),
++                param,
++                ctx,
++            )
++
+         return rv
+ 
+     @abc.abstractmethod
+@@ -716,18 +828,22 @@ class _NumberRangeBase(
+ 
+     def _describe_range(self) -> str:
+         """Describe the range for use in help text."""
+-        if self.min is None:
++        if self.min is None and self.max is None:
++            base = "x"
++        elif self.min is None:
+             op = "<" if self.max_open else "<="
+-            return f"x{op}{self.max}"
+-
+-        if self.max is None:
++            base = f"x{op}{self.max}"
++        elif self.max is None:
+             op = ">" if self.min_open else ">="
+-            return f"x{op}{self.min}"
+-
+-        lop = "<" if self.min_open else "<="
+-        rop = "<" if self.max_open else "<="
+-        return f"{self.min}{lop}x{rop}{self.max}"
++            base = f"x{op}{self.min}"
++        else:
++            lop = "<" if self.min_open else "<="
++            rop = "<" if self.max_open else "<="
++            base = f"{self.min}{lop}x{rop}{self.max}"
+ 
++        if self.step is not None:
++            return f"{base}, step={self.step}"
++        return base
+     def __repr__(self) -> str:
+         clamp = " clamped" if self.clamp else ""
+         return f"<{type(self).__name__} {self._describe_range()}{clamp}>"
+@@ -798,9 +914,17 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         min_open: bool = False,
+         max_open: bool = False,
+         clamp: bool = False,
++        step: float | None = None,
++        step_origin: float | None = None,
+     ) -> None:
+         super().__init__(
+-            min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp
++            min=min,
++            max=max,
++            min_open=min_open,
++            max_open=max_open,
++            clamp=clamp,
++            step=step,
++            step_origin=step_origin,
+         )
+ 
+         if (min_open or max_open) and clamp:

@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_group_command_aliases.py::test_group_resolves_aliases_to_canonical_command",
+  "tests/test_feature_group_command_aliases.py::test_group_add_command_merges_and_init_indexes_aliases",
+  "tests/test_feature_group_command_aliases.py::test_group_help_displays_aliases_and_preserves_plain_commands",
+  "tests/test_feature_group_command_aliases.py::test_alias_collision_and_invalid_alias_validation",
+  "tests/test_feature_group_command_aliases.py::test_alias_respects_token_normalize_func_and_default_map",
+  "tests/test_feature_group_command_aliases.py::test_command_aliases_to_info_dict"
+]
