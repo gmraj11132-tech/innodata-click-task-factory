@@ -4,6 +4,7 @@
 
 **Team:** BenchmarkForge AI (`gmraj11132-tech`)  
 **Live Web Console:** [https://gmraj11132-tech.github.io/innodata-click-task-factory/](https://gmraj11132-tech.github.io/innodata-click-task-factory/)  
+**Demo Video Walkthrough:** [Interactive Demo Player](https://gmraj11132-tech.github.io/innodata-click-task-factory/demo.html) ([Direct MP4](https://gmraj11132-tech.github.io/innodata-click-task-factory/demo_walkthrough.mp4))  
 **Solution Deck PDF:** [Innodata_Solution_Deck.pdf](https://gmraj11132-tech.github.io/innodata-click-task-factory/Innodata_Solution_Deck.pdf)  
 **GitHub Repository:** [https://github.com/gmraj11132-tech/innodata-click-task-factory](https://github.com/gmraj11132-tech/innodata-click-task-factory)  
 **Target Starter Repository:** [`pallets/click`](https://github.com/pallets/click)  

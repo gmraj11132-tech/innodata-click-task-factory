@@ -109,6 +109,7 @@ def render_dashboard_html(workspace: Path) -> str:
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }}
     .brand {{
       display: flex;
@@ -123,18 +124,22 @@ def render_dashboard_html(workspace: Path) -> str:
       border-radius: 8px;
       letter-spacing: 0.4px;
       font-size: 14px;
+      white-space: nowrap;
     }}
     h1 {{ margin: 0; font-size: 20px; font-weight: 700; }}
     .subtitle {{ color: var(--muted); font-size: 13px; margin-top: 2px; }}
-    .badge-row {{ display: flex; gap: 10px; align-items: center; }}
+    .badge-row {{ display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }}
     .badge {{
       background: rgba(56, 189, 248, 0.14);
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
     }}
     .badge.orange {{
       background: rgba(220, 131, 53, 0.15);
@@ -253,6 +258,7 @@ def render_dashboard_html(workspace: Path) -> str:
     <div class="badge-row">
       <span class="badge" id="commit-badge">base_commit: loading...</span>
       <span class="badge orange">Harbor 0.25.0 Validated</span>
+      <a href="demo.html" style="text-decoration:none;"><span class="badge" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border-color:rgba(168,85,247,0.45);">Demo Video</span></a>
       <a href="Innodata_Solution_Deck.pdf" target="_blank" style="text-decoration:none;"><span class="badge" style="background:rgba(34,197,94,0.16);color:#4ade80;border-color:rgba(34,197,94,0.35);">Solution Deck PDF</span></a>
       <a href="api/report.json" target="_blank" style="text-decoration:none;"><span class="badge">JSON Evidence</span></a>
       <a href="https://github.com/gmraj11132-tech/innodata-click-task-factory" target="_blank" style="text-decoration:none;"><span class="badge">GitHub Repo</span></a>
