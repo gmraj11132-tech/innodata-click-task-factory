@@ -253,8 +253,9 @@ def render_dashboard_html(workspace: Path) -> str:
     <div class="badge-row">
       <span class="badge" id="commit-badge">base_commit: loading...</span>
       <span class="badge orange">Harbor 0.25.0 Validated</span>
-      <a href="/Innodata_Solution_Deck.pdf" target="_blank" style="text-decoration:none;"><span class="badge" style="background:rgba(34,197,94,0.16);color:#4ade80;border-color:rgba(34,197,94,0.35);">Solution Deck PDF</span></a>
-      <a href="/api/report.json" target="_blank" style="text-decoration:none;"><span class="badge">JSON Evidence</span></a>
+      <a href="Innodata_Solution_Deck.pdf" target="_blank" style="text-decoration:none;"><span class="badge" style="background:rgba(34,197,94,0.16);color:#4ade80;border-color:rgba(34,197,94,0.35);">Solution Deck PDF</span></a>
+      <a href="api/report.json" target="_blank" style="text-decoration:none;"><span class="badge">JSON Evidence</span></a>
+      <a href="https://github.com/gmraj11132-tech/innodata-click-task-factory" target="_blank" style="text-decoration:none;"><span class="badge">GitHub Repo</span></a>
     </div>
   </header>
   <main>
@@ -418,7 +419,7 @@ def serve_dashboard(workspace: Path, host: str = "127.0.0.1", port: int = 8765, 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
             parsed = urlparse(self.path)
-            if parsed.path == "/api/report":
+            if parsed.path in ("/api/report", "/api/report.json"):
                 body = json.dumps(_collect_dashboard_payload(workspace), indent=2).encode("utf-8")
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "application/json; charset=utf-8")

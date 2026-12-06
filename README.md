@@ -3,6 +3,9 @@
 **Innodata AI Hackathon — Track 1: Coding Task Factory**
 
 **Team:** BenchmarkForge AI (`gmraj11132-tech`)  
+**Live Web Console:** [https://gmraj11132-tech.github.io/innodata-click-task-factory/](https://gmraj11132-tech.github.io/innodata-click-task-factory/)  
+**Solution Deck PDF:** [Innodata_Solution_Deck.pdf](https://gmraj11132-tech.github.io/innodata-click-task-factory/Innodata_Solution_Deck.pdf)  
+**GitHub Repository:** [https://github.com/gmraj11132-tech/innodata-click-task-factory](https://github.com/gmraj11132-tech/innodata-click-task-factory)  
 **Target Starter Repository:** [`pallets/click`](https://github.com/pallets/click)  
 **Verified Baseline Tag / Commit:** `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)  
 **Evaluation Framework:** Harbor `v0.25.0` (`schema_version = "1.4"`)
