@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BenchmarkForge AI — Walkthrough Demo Video (Track 1: Coding Task Factory)</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --panel: #121a2a;
+      --panel-alt: #182338;
+      --border: #25344f;
+      --text: #eef3fb;
+      --muted: #93a4bf;
+      --blue: #176eb8;
+      --cyan: #38bdf8;
+      --orange: #dc8335;
+      --green: #22c55e;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(90deg, #070b13 0%, #0f1b33 65%, #1d263b 100%);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--blue), var(--orange)) 1;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-pill {
+      background: linear-gradient(135deg, var(--blue), var(--orange));
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .badge.green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+    .badge.purple { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.45); }
+    .badge.orange { background: rgba(220, 131, 53, 0.15); color: #f6ad55; border-color: rgba(220, 131, 53, 0.4); }
+    main { padding: 24px 28px; max-width: 1320px; margin: 0 auto; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: #04070e;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .video-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chapter-list { display: flex; flex-direction: column; gap: 8px; }
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chapter-btn:hover { border-color: var(--cyan); }
+    .chapter-btn.active {
+      border-color: var(--orange);
+      background: rgba(220, 131, 53, 0.14);
+    }
+    .chapter-time {
+      font-family: Consolas, monospace;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .links-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .link-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+    }
+    .link-card:hover { border-color: var(--cyan); }
+    .link-title { font-size: 13px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
+    .link-desc { font-size: 12px; color: var(--muted); word-break: break-word; }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-pill">BENCHMARKFORGE AI</div>
+      <div>
+        <h1>Walkthrough Demo Video — Coding Task Factory</h1>
+        <div class="subtitle">Track 1 | Target: pallets/click @ 8.5.1 (cf19179e8e2f) | Harbor v0.25.0 | 1280x720 H.264 + AAC (01:43)</div>
+      </div>
+    </div>
+    <div class="badge-row">
+      <a href="index.html" class="badge">Live Web Console</a>
+      <a href="Innodata_Solution_Deck.pdf" target="_blank" class="badge green">Solution Deck PDF</a>
+      <a href="demo_walkthrough.mp4" download="BenchmarkForge_AI_Demo_Walkthrough.mp4" class="badge purple">Download MP4 (2.07 MB)</a>
+      <a href="https://github.com/gmraj11132-tech/innodata-click-task-factory" target="_blank" class="badge orange">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="panel">
+        <h2>
+          <span>Narrated Architecture &amp; Evidence Walkthrough</span>
+          <span id="status-pill" class="badge purple">01:43 HD MP4</span>
+        </h2>
+        <video id="demo-video" controls preload="metadata" playsinline>
+          <source src="demo_walkthrough.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+          <a href="demo_walkthrough.mp4">Download demo_walkthrough.mp4</a>.
+        </video>
+        <div class="video-meta">
+          <span>Click any chapter on the right to jump directly to a pipeline stage or console demo view.</span>
+          <span>Direct stream: <a href="demo_walkthrough.mp4" style="color:var(--cyan);">demo_walkthrough.mp4</a></span>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2><span>Video Chapters</span><span class="badge" id="current-time-badge">0:00 / 1:43</span></h2>
+        <div class="chapter-list" id="chapter-list">
+          <button class="chapter-btn active" data-start="0">
+            <span>01 / Problem &amp; BenchmarkForge Solution</span>
+            <span class="chapter-time">0:00</span>
+          </button>
+          <button class="chapter-btn" data-start="16">
+            <span>02 / Stages 1–2: AST Scan &amp; 5-Axis Plan</span>
+            <span class="chapter-time">0:16</span>
+          </button>
+          <button class="chapter-btn" data-start="32.89">
+            <span>03 / Stages 3–4: Git Diffs &amp; Harbor Lint</span>
+            <span class="chapter-time">0:33</span>
+          </button>
+          <button class="chapter-btn" data-start="47.77">
+            <span>04 / Stages 5–6: Matrix &amp; 96.7% Mutations</span>
+            <span class="chapter-time">0:48</span>
+          </button>
+          <button class="chapter-btn" data-start="64.28">
+            <span>05 / Live Web Console (GitHub Pages)</span>
+            <span class="chapter-time">1:04</span>
+          </button>
+          <button class="chapter-btn" data-start="76.86">
+            <span>06 / Interactive Task Package Inspector</span>
+            <span class="chapter-time">1:17</span>
+          </button>
+          <button class="chapter-btn" data-start="88.04">
+            <span>07 / Public Links &amp; Reproducibility</span>
+            <span class="chapter-time">1:28</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="links-grid">
+      <a class="link-card" href="index.html">
+        <div class="link-title">Interactive Console</div>
+        <div class="link-desc">Inspect all 5 Harbor tasks, diffs, feature tests, and mutation scores live.</div>
+      </a>
+      <a class="link-card" href="Innodata_Solution_Deck.pdf" target="_blank">
+        <div class="link-title">11-Slide Solution Deck (PDF)</div>
+        <div class="link-desc">Architecture, pipeline flow, reward formulas, and empirical charts (0.70 MB).</div>
+      </a>
+      <a class="link-card" href="api/report.json" target="_blank">
+        <div class="link-title">Machine-Readable Evidence</div>
+        <div class="link-desc">Raw validation, Harbor lint, and AST mutation report JSON.</div>
+      </a>
+      <a class="link-card" href="https://github.com/gmraj11132-tech/innodata-click-task-factory" target="_blank">
+        <div class="link-title">GitHub Source Repository</div>
+        <div class="link-desc">Full open-source BenchmarkForge AI pipeline, tests, and Docker scripts.</div>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const video = document.getElementById("demo-video");
+    const buttons = Array.from(document.querySelectorAll(".chapter-btn"));
+    const badge = document.getElementById("current-time-badge");
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r.toString().padStart(2, "0")}`;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const start = parseFloat(btn.dataset.start || "0");
+        video.currentTime = start;
+        video.play().catch(() => {});
+      });
+    });
+
+    video.addEventListener("timeupdate", () => {
+      const t = video.currentTime || 0;
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 103;
+      badge.textContent = `${fmt(t)} / ${fmt(dur)}`;
+      let activeIdx = 0;
+      for (let i = 0; i < buttons.length; i++) {
+        if (t + 0.25 >= parseFloat(buttons[i].dataset.start || "0")) {
+          activeIdx = i;
+        }
+      }
+      buttons.forEach((b, idx) => b.classList.toggle("active", idx === activeIdx));
+    });
+  </script>
+</body>
+</html>
